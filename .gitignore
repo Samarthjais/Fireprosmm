@@ -1,0 +1,10 @@
+node_modules/
+data/db.json
+.env
+*.log
+.DS_Store
+php-source/cache/*
+php-source/vendors/vendors.zip
+
+# Uncomment the line below if you only want to push the lightweight Node.js web app (~4MB) without php-source/ (~220MB)
+# php-source/

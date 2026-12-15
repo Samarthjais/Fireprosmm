@@ -1,0 +1,336 @@
+/* StarproSMM Overrides: In-page Modals, Toasts, Phone/Web Toggle & Mobile Touch Ergonomics */
+.panel_icon_class {
+  max-height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.guestnav .navbar-brand {
+  padding: 10px 15px !important;
+  height: auto !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sp-hidden { display: none !important; }
+
+/* In-page Toasts */
+.sp-toast-stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+}
+.sp-toast {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #162b51;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+  border-left: 4px solid #f53e31;
+}
+.sp-toast.success { border-left-color: #169b47; }
+.sp-toast.error { border-left-color: #f53e31; }
+
+/* In-page Modal */
+.sp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 99995;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sp-modal-card {
+  background: #fff;
+  color: #162b51;
+  border-radius: 14px;
+  max-width: 520px;
+  width: 100%;
+  padding: 22px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+body.darkmode .sp-modal-card {
+  background: #242b3a;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Progress bar for orders */
+.sp-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+body.darkmode .sp-progress-track { background: rgba(255, 255, 255, 0.14); }
+.sp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f53e31, #ff7a59);
+  border-radius: 99px;
+}
+
+/* Interface Mode Pill inside Topbar / Guestnav */
+.sp-iface-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(22, 43, 81, 0.85);
+  color: #fff !important;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.sp-iface-btn:hover { background: #162b51; }
+
+/* Code block for API v2 */
+.sp-code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Mobile Bottom Bar (Phone Interface) */
+.sp-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9955;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+}
+body.darkmode .sp-bottom-nav {
+  background: #242b3a;
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+.sp-bottom-btn {
+  border: 0;
+  background: transparent;
+  color: #162b51;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.darkmode .sp-bottom-btn { color: #e2e8f0; }
+.sp-bottom-btn.active {
+  background: #f53e31;
+  color: #fff !important;
+}
+
+/* Phone Preview Frame on Desktop */
+body.phone-preview {
+  background: #0f172a !important;
+  padding: 16px 8px !important;
+}
+body.phone-preview #app {
+  max-width: 420px;
+  margin: 0 auto;
+  min-height: calc(100vh - 32px);
+  border-radius: 26px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 6px solid #1e293b;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  background: #F0F4F7;
+  position: relative;
+}
+body.phone-preview.darkmode #app {
+  background: #141820;
+}
+body.phone-preview .navbar-fixed-top,
+body.phone-preview .headernav.navbar-fixed-top {
+  position: sticky !important;
+  top: 0 !important;
+  margin: 0 0 10px 0 !important;
+  width: 100% !important;
+}
+body.phone-preview.userauth .main-content {
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+  padding: 0 8px 76px !important;
+}
+body.phone-preview .sidebar {
+  position: fixed !important;
+  top: 22px !important;
+  left: 50% !important;
+  transform: translateX(-204px) translateX(-115%) !important;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9990 !important;
+  margin-top: 0 !important;
+}
+body.phone-preview .sidebar.sideOpened {
+  transform: translateX(-204px) !important;
+  opacity: 1;
+  pointer-events: auto;
+}
+body.phone-preview .hamburget { display: inline-flex !important; }
+body.phone-preview .breadcrumbhead { display: none !important; }
+body.phone-preview .statcardflex { flex-wrap: wrap !important; }
+body.phone-preview .statcardflex .statcard { flex: 1 1 46% !important; min-width: 140px !important; }
+body.phone-preview .gridrowto,
+body.phone-preview .bspgrid,
+body.phone-preview .gridfaq { grid-template-columns: 1fr !important; }
+body.phone-preview .loginbox { flex-direction: column !important; }
+body.phone-preview .sp-bottom-nav {
+  display: grid !important;
+  max-width: 408px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 0 0 20px 20px;
+}
+body.phone-preview .navbar-toggle { display: block !important; }
+body.phone-preview .navbar-collapse.collapse:not(.in) { display: none !important; }
+body.phone-preview .navbar-collapse.in { display: block !important; }
+body.phone-preview .navbar-nav { float: none !important; margin: 8px 0 !important; }
+body.phone-preview .navbar-nav > li { float: none !important; }
+
+@media (max-width: 992px) {
+  .sp-bottom-nav { display: grid; }
+  body.userauth .main-content { padding-bottom: 76px !important; }
+  .sp-toast-stack { left: 12px; right: 12px; bottom: 76px; max-width: none; }
+  .navbar-collapse.collapse:not(.in) { display: none !important; }
+  .navbar-collapse.in { display: block !important; }
+  .statcardflex { flex-wrap: wrap !important; gap: 10px !important; }
+  .statcardflex .statcard { flex: 1 1 46% !important; min-width: 145px !important; }
+  input.form-control, select.form-control, textarea.form-control { font-size: 16px !important; }
+}
+
+/* Owner Control Center & API V2 Responsive Styles */
+.sp-admin-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.sp-admin-tab {
+  border: 1px solid rgba(22, 43, 81, 0.14);
+  background: #ffffff;
+  color: #162b51;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+}
+.sp-admin-tab:hover { border-color: #f53e31; color: #f53e31; }
+.sp-admin-tab.active {
+  background: #f53e31;
+  border-color: #f53e31;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(245, 62, 49, 0.28);
+}
+body.darkmode .sp-admin-tab {
+  background: #242b3a;
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+body.darkmode .sp-admin-tab.active {
+  background: #f53e31;
+  border-color: #f53e31;
+  color: #ffffff;
+}
+
+.sp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 992px) {
+  .sp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body.phone-preview .sp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.sp-kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(22, 43, 81, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body.darkmode .sp-kpi-card {
+  background: #242b3a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.sp-kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.sp-kpi-card strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.sp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sp-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sp-empty-box {
+  text-align: center;
+  padding: 32px 16px;
+  border: 1px dashed rgba(22, 43, 81, 0.2);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+body.darkmode .sp-empty-box {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.sp-owner-card {
+  border-top: 4px solid #f53e31;
+}
+

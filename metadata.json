@@ -1,0 +1,8 @@
+{
+  "name": "StarproSMM",
+  "description": "StarproSMM - Modern Social Media Marketing Panel & Reseller Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

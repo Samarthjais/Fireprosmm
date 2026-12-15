@@ -1,0 +1,17 @@
+{
+  "name": "starprosmm",
+  "version": "1.0.0",
+  "description": "StarproSMM - Modern Social Media Marketing Panel & Reseller Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node --check server.js && node --check data/seed.js && node --check lib/security.js && node --check lib/db.js && node --check lib/smmProviderClient.js && node --check lib/syncAndRouting.js",
+    "lint": "node --check server.js && node --check data/seed.js && node --check lib/security.js && node --check lib/db.js && node --check lib/smmProviderClient.js && node --check lib/syncAndRouting.js && node --check public/js/store.js && node --check public/js/ownerAdmin.js && node --check public/js/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  }
+}

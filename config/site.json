@@ -1,0 +1,26 @@
+{
+  "brandName": "StarproSMM",
+  "tagline": "Lighting The Path To Social Growth",
+  "domain": "starprosmm.com",
+  "supportEmail": "support@starprosmm.com",
+  "noReplyEmail": "no-reply@starprosmm.com",
+  "logoPath": "/assets/starprosmm-logo.svg",
+  "copyright": "© 2021-2026 StarproSMM. All rights reserved.",
+  "childPanelPrice": 15.0,
+  "referralCommissionPct": 5,
+  "referralMinPayout": 10.0,
+  "signupBonus": 0.5,
+  "social": {
+    "instagram": "https://instagram.com/starprosmm",
+    "telegram": "https://t.me/starprosmm",
+    "twitter": "https://x.com/starprosmm"
+  },
+  "currencies": [
+    { "code": "USD", "symbol": "$", "rate": 1, "name": "US Dollar" },
+    { "code": "INR", "symbol": "₹", "rate": 84.5, "name": "Indian Rupee" },
+    { "code": "EUR", "symbol": "€", "rate": 0.92, "name": "Euro" },
+    { "code": "GBP", "symbol": "£", "rate": 0.79, "name": "British Pound" },
+    { "code": "PKR", "symbol": "Rs", "rate": 278.0, "name": "Pakistani Rupee" },
+    { "code": "EGP", "symbol": "EGP", "rate": 49.5, "name": "Egyptian Pound" }
+  ]
+}
